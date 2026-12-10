@@ -67,7 +67,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                com.fabian.evaluacionpoojavafxmysql/com.fabian.evaluacionpoojavafxmysql.HelloApplication
+                                com.fabian.evaluacionpoojavafxmysql/com.fabian.evaluacionpoojavafxmysql.MainApp
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>

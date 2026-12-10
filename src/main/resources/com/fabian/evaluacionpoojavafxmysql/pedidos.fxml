@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.fabian.evaluacionpoojavafxmysql.controller.PedidoController">
+    <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+
+    <top>
+        <Label text="Restaurante Hornito de Lonquén — Comandas">
+            <font><Font name="System Bold" size="20"/></font>
+            <BorderPane.margin><Insets bottom="12"/></BorderPane.margin>
+        </Label>
+    </top>
+
+    <left>
+        <VBox spacing="10" prefWidth="290">
+            <BorderPane.margin><Insets right="14"/></BorderPane.margin>
+
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS"
+                        style="-fx-background-color: transparent;">
+                <VBox spacing="4">
+                    <padding><Insets right="10"/></padding>
+
+                    <Label text="Código de comanda"/>
+                    <TextField fx:id="txtCodigo" promptText="Ej.: A4"/>
+                    <Label text="Nombre de la preparación"/>
+                    <TextField fx:id="txtPreparacion"/>
+                    <Label text="Cantidad"/>
+                    <Spinner fx:id="spnCantidad" maxWidth="Infinity"/>
+                    <Label text="Modalidad"/>
+                    <ComboBox fx:id="cmbModalidad" maxWidth="Infinity"/>
+                    <Label text="Tipo de pedido"/>
+                    <ComboBox fx:id="cmbTipo" maxWidth="Infinity"/>
+
+                    <VBox fx:id="boxEmpanada" spacing="4">
+                        <Label text="Tipo de masa"/>
+                        <ComboBox fx:id="cmbTipoMasa" maxWidth="Infinity"/>
+                        <Label text="Relleno"/>
+                        <ComboBox fx:id="cmbRelleno" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox fx:id="boxPlato" spacing="4">
+                        <Label text="Preparación base"/>
+                        <ComboBox fx:id="cmbPreparacionBase" maxWidth="Infinity"/>
+                        <Label text="Agregado"/>
+                        <ComboBox fx:id="cmbAgregado" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox fx:id="boxPostre" spacing="4">
+                        <Label text="Variedad"/>
+                        <ComboBox fx:id="cmbVariedad" maxWidth="Infinity"/>
+                        <Label text="Tamaño de porción"/>
+                        <ComboBox fx:id="cmbTamano" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <Separator/>
+                    <Label text="Nombre del cliente"/>
+                    <TextField fx:id="txtCliente"/>
+                    <Label text="Número de mesa"/>
+                    <Spinner fx:id="spnMesa" maxWidth="Infinity"/>
+                </VBox>
+            </ScrollPane>
+
+            <HBox spacing="8">
+                <Button text="Registrar" onAction="#registrar" defaultButton="true"
+                        maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                <Button text="Limpiar" onAction="#limpiar" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <center>
+        <TableView fx:id="tblPedidos">
+            <columns>
+                <TableColumn fx:id="colCodigo" text="Código" prefWidth="60"/>
+                <TableColumn fx:id="colCliente" text="Cliente" prefWidth="120"/>
+                <TableColumn fx:id="colMesa" text="Mesa" prefWidth="45"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="105"/>
+                <TableColumn fx:id="colPreparacion" text="Preparación" prefWidth="130"/>
+                <TableColumn fx:id="colDetalle" text="Detalle" prefWidth="300"/>
+                <TableColumn fx:id="colCantidad" text="Cantidad" prefWidth="65"/>
+                <TableColumn fx:id="colModalidad" text="Modalidad" prefWidth="140"/>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="110"/>
+                <TableColumn fx:id="colTotal" text="Total" prefWidth="75"/>
+            </columns>
+            <placeholder><Label text="No hay pedidos registrados."/></placeholder>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox spacing="8" alignment="CENTER_RIGHT">
+            <BorderPane.margin><Insets top="12"/></BorderPane.margin>
+            <Label fx:id="lblTotal">
+                <font><Font name="System Bold" size="15"/></font>
+            </Label>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="btnAvanzar" text="Avanzar estado" onAction="#avanzarEstado" disable="true"/>
+            <Button fx:id="btnEliminar" text="Eliminar" onAction="#eliminar" disable="true"/>
+        </HBox>
+    </bottom>
+</BorderPane>
