@@ -152,7 +152,7 @@ public class PedidoController {
     }
 
     private Pedido crearPedido() {
-        String codigo = txtCodigo.getText().trim();
+        String codigo = txtCodigo.getText().trim().toUpperCase(Locale.ROOT);
         String preparacion = txtPreparacion.getText();
         int cantidad = spnCantidad.getValue();
         Modalidad modalidad = cmbModalidad.getValue();
