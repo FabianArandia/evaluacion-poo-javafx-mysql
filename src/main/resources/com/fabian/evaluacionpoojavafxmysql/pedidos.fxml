@@ -3,25 +3,26 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.Font?>
 
 <BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.fabian.evaluacionpoojavafxmysql.controller.PedidoController">
+            fx:controller="com.fabian.evaluacionpoojavafxmysql.controller.PedidoController"
+            stylesheets="@style.css" styleClass="pantalla">
     <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
 
     <top>
-        <Label text="Restaurante Hornito de Lonquén — Comandas">
-            <font><Font name="System Bold" size="20"/></font>
-            <BorderPane.margin><Insets bottom="12"/></BorderPane.margin>
-        </Label>
+        <VBox styleClass="encabezado" spacing="2">
+            <BorderPane.margin><Insets bottom="14"/></BorderPane.margin>
+            <Label text="Restaurante Hornito de Lonquén" styleClass="titulo"/>
+            <Label text="Comandas · Cocina chilena casera" styleClass="subtitulo"/>
+        </VBox>
     </top>
 
     <left>
-        <VBox spacing="10" prefWidth="290">
+        <VBox spacing="10" prefWidth="310" styleClass="tarjeta">
             <BorderPane.margin><Insets right="14"/></BorderPane.margin>
 
             <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS"
-                        style="-fx-background-color: transparent;">
+                        styleClass="formulario">
                 <VBox spacing="4">
                     <padding><Insets right="10"/></padding>
 
@@ -64,9 +65,9 @@
             </ScrollPane>
 
             <HBox spacing="8">
-                <Button text="Registrar" onAction="#registrar" defaultButton="true"
+                <Button text="Registrar" onAction="#registrar" defaultButton="true" styleClass="button, btn-registrar"
                         maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
-                <Button text="Limpiar" onAction="#limpiar" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                <Button text="Limpiar" onAction="#limpiar" styleClass="button, btn-limpiar" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
             </HBox>
         </VBox>
     </left>
@@ -92,12 +93,10 @@
     <bottom>
         <HBox spacing="8" alignment="CENTER_RIGHT">
             <BorderPane.margin><Insets top="12"/></BorderPane.margin>
-            <Label fx:id="lblTotal">
-                <font><Font name="System Bold" size="15"/></font>
-            </Label>
+            <Label fx:id="lblTotal" styleClass="total"/>
             <Region HBox.hgrow="ALWAYS"/>
-            <Button fx:id="btnAvanzar" text="Avanzar estado" onAction="#avanzarEstado" disable="true"/>
-            <Button fx:id="btnEliminar" text="Eliminar" onAction="#eliminar" disable="true"/>
+            <Button fx:id="btnAvanzar" text="Avanzar estado" onAction="#avanzarEstado" styleClass="button, btn-avanzar" disable="true"/>
+            <Button fx:id="btnEliminar" text="Eliminar" onAction="#eliminar" styleClass="button, btn-eliminar" disable="true"/>
         </HBox>
     </bottom>
 </BorderPane>

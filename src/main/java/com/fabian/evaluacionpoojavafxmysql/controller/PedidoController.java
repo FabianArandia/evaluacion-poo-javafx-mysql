@@ -126,7 +126,7 @@ public class PedidoController {
                         + seleccionado.getCliente() + "? Esta acción no se puede deshacer.");
         confirmacion.setTitle("Confirmar eliminación");
         confirmacion.setHeaderText(null);
-        confirmacion.initOwner(tblPedidos.getScene().getWindow());
+        prepararDialogo(confirmacion);
         if (confirmacion.showAndWait().filter(ButtonType.OK::equals).isEmpty()) {
             return;
         }
@@ -184,8 +184,15 @@ public class PedidoController {
         Alert alerta = new Alert(tipo, mensaje);
         alerta.setTitle(titulo);
         alerta.setHeaderText(null);
-        alerta.initOwner(tblPedidos.getScene().getWindow());
+        prepararDialogo(alerta);
         alerta.showAndWait();
+    }
+
+    /** Los diálogos son ventanas aparte: hay que pasarles el estilo de la pantalla. */
+    private void prepararDialogo(Alert dialogo) {
+        dialogo.initOwner(tblPedidos.getScene().getWindow());
+        dialogo.getDialogPane().getStylesheets()
+                .addAll(tblPedidos.getScene().getRoot().getStylesheets());
     }
 
     private <T> void cargarOpciones(ComboBox<T> combo, T[] opciones) {
@@ -227,7 +234,30 @@ public class PedidoController {
                 setText(vacia || total == null ? null : formatearPesos(total));
             }
         });
-        colTotal.setStyle("-fx-alignment: CENTER-RIGHT;");
+        colTotal.getStyleClass().add("columna-total");
+
+        colEstado.setCellFactory(columna -> new TableCell<>() {
+            @Override
+            protected void updateItem(EstadoPedido estado, boolean vacia) {
+                super.updateItem(estado, vacia);
+                getStyleClass().removeIf(clase -> clase.startsWith("estado-"));
+                if (vacia || estado == null) {
+                    setText(null);
+                    return;
+                }
+                setText(estado.getEtiqueta());
+                getStyleClass().add(claseDeEstado(estado));
+            }
+        });
+    }
+
+    private static String claseDeEstado(EstadoPedido estado) {
+        return switch (estado) {
+            case INGRESADO -> "estado-ingresado";
+            case EN_COCINA -> "estado-en-cocina";
+            case LISTO_PARA_SERVIR -> "estado-listo";
+            case ENTREGADO -> "estado-entregado";
+        };
     }
 
     private <T> void columna(TableColumn<Pedido, T> columna, Function<Pedido, T> valor) {

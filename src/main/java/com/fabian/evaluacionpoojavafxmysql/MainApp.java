@@ -59,6 +59,7 @@ public class MainApp extends Application {
                 alerta.setTitle("Sin conexión");
                 alerta.setHeaderText("No hay conexión con MySQL");
                 alerta.initOwner(stage);
+                alerta.getDialogPane().getStylesheets().addAll(stage.getScene().getRoot().getStylesheets());
                 if (alerta.showAndWait().orElse(salir) != reintentar) {
                     Platform.exit();
                     return;
